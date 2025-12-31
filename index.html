@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HouseMoverz Abu Dhabi - Professional Movers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .text-outline { -webkit-text-stroke: 1px #1d4ed8; color: transparent; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        @keyframes slide-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-slide-up { animation: slide-up 0.4s ease-out; }
+    </style>
+</head>
+<body class="bg-white text-slate-900 selection:bg-blue-100 selection:text-blue-900">
+    <!-- 
+        WEBSITE CONTENT 
+        Note: For mobile-only deployment, we use a high-performance HTML/Tailwind hybrid.
+    -->
+    <div id="app">
+        <!-- Navigation -->
+        <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md py-4 border-b border-slate-100">
+            <div class="container mx-auto px-6 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <div class="bg-blue-700 p-2 rounded-xl"><i data-lucide="truck" class="text-white"></i></div>
+                    <span class="text-xl font-black tracking-tighter text-blue-900 uppercase">House<span class="text-blue-700">Moverz</span></span>
+                </div>
+                <a href="tel:+971501234567" class="bg-blue-700 text-white px-4 py-2 rounded-full font-black text-xs uppercase">Call Now</a>
+            </div>
+        </nav>
+
+        <!-- Hero -->
+        <section class="pt-32 pb-20 px-6">
+            <div class="inline-flex items-center gap-2 bg-blue-50 text-blue-700 px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-widest mb-6">
+                <i data-lucide="shield-check" size="14"></i> #1 Movers Abu Dhabi
+            </div>
+            <h1 class="text-5xl font-black text-blue-900 leading-[0.85] tracking-tighter mb-6">
+                MOVE <span class="text-blue-700">SMARTER.</span><br />
+                LIVE <span class="text-blue-700 text-outline">BETTER.</span>
+            </h1>
+            
+            <!-- Mobile Price Form -->
+            <div class="bg-white rounded-[32px] shadow-2xl border border-slate-100 overflow-hidden mt-10">
+                <div class="bg-blue-700 p-6 text-white text-center">
+                    <h3 class="text-xl font-black uppercase">Instant Quote</h3>
+                </div>
+                <div class="p-6 space-y-4">
+                    <input type="text" placeholder="Full Name" class="w-full p-4 rounded-xl bg-slate-50 border-none font-bold text-sm">
+                    <input type="tel" placeholder="Mobile Number" class="w-full p-4 rounded-xl bg-slate-50 border-none font-bold text-sm">
+                    <select class="w-full p-4 rounded-xl bg-slate-50 border-none font-bold text-sm appearance-none">
+                        <option>Moving Service</option>
+                        <option>Storage Solutions</option>
+                        <option>Painting</option>
+                        <option>Deep Cleaning</option>
+                    </select>
+                    <button class="w-full bg-blue-700 text-white py-4 rounded-xl font-black uppercase tracking-widest shadow-lg shadow-blue-100">Calculate Price</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Service Sections (Big Cards) -->
+        <div id="services-container"></div>
+
+        <!-- Footer -->
+        <footer class="bg-blue-900 text-white p-12 text-center">
+            <span class="text-2xl font-black tracking-tighter uppercase">House<span class="text-blue-400">Moverz</span></span>
+            <p class="text-blue-300 text-[10px] font-black uppercase tracking-widest mt-4">Abu Dhabi • Licensed • Insured</p>
+        </footer>
+    </div>
+
+    <script>
+        // Auto-render the Big Service Cards on Mobile
+        const services = [
+            { title: 'Relocation', head: 'Moving Made Easy', img: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=800' },
+            { title: 'Storage', head: 'Secure Smart Space', img: 'https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55?auto=format&fit=crop&q=80&w=800' },
+            { title: 'Painting', head: 'Fresh Color Finish', img: 'https://images.unsplash.com/photo-1589939705384-5185138a0470?auto=format&fit=crop&q=80&w=800' },
+            { title: 'Cleaning', head: 'Deep Sparkle Clean', img: 'https://images.unsplash.com/photo-1581578731548-c64695cc6954?auto=format&fit=crop&q=80&w=800' }
+        ];
+
+        const container = document.getElementById('services-container');
+        services.forEach((s, i) => {
+            const isBlue = i % 2 === 0;
+            container.innerHTML += `
+                <section class="py-20 px-6 ${isBlue ? 'bg-blue-900 text-white' : 'bg-white text-blue-900'}">
+                    <h2 class="font-black uppercase tracking-widest text-[10px] mb-4 ${isBlue ? 'text-blue-400' : 'text-blue-700'}">${s.title}</h2>
+                    <h3 class="text-4xl font-black mb-6 tracking-tighter leading-none">${s.head}</h3>
+                    <img src="${s.img}" class="rounded-[40px] shadow-xl w-full h-64 object-cover mb-8 grayscale">
+                    <button class="w-full py-4 rounded-2xl font-black uppercase tracking-widest border-2 ${isBlue ? 'bg-white text-blue-900' : 'bg-blue-700 text-white'}">Book Now</button>
+                </section>
+            `;
+        });
+
+        // Initialize Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
+
