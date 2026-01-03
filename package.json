@@ -1,0 +1,17 @@
+{
+  "name": "housemoverz-abu-dhabi",
+  "version": "1.0.0",
+  "description": "Professional movers in Abu Dhabi",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python -m http.server 3000 || python3 -m http.server 3000",
+    "build": "echo 'No build step needed for static HTML'",
+    "test": "echo 'No tests configured'"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@vercel/analytics": "^1.4.0"
+  }
+}
